@@ -1,36 +1,57 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# PricePulse India
 
-## Getting Started
+Mobile price page estimator for the Indian market. Estimate final smartphone prices in ₹ with discounts, UPI cashback, exchange, EMI, and more.
 
-First, run the development server:
+## Features
+
+- 52+ popular Indian phones catalog
+- Live MRP → final price breakdown
+- Platform, bank, coupon, UPI & exchange stacking
+- Festival presets (Diwali, Republic Day, Prime Day)
+- No-cost & credit EMI calculator
+- Compare up to 3 phones
+- Depreciation / resale chart
+- WhatsApp share, print/PDF, save estimates
+- Dark mode & Hindi labels
+- Shareable deep links
+
+## Setup
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Add new phones
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Edit `src/data/phones.ts`:
 
-## Learn More
+```ts
+{
+  id: "p53",
+  brand: "Brand",
+  model: "Model",
+  variant: "8/256GB",
+  mrp: 29999,
+  launchYear: 2025,
+  category: "mid",
+  specsScore: 75,
+}
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Project structure
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```
+src/
+  data/phones.ts      # Phone catalog
+  data/exchange.ts    # Exchange values
+  lib/calculator.ts   # Price logic
+  store/              # Zustand state
+  components/         # UI
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Disclaimer
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Estimates only. Actual prices vary by seller, stock, and offers.
